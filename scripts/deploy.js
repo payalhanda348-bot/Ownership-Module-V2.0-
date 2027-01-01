@@ -103,7 +103,7 @@ async function main() {
   }
   // The portal reads this file when it sits next to portal/index.html
   fs.mkdirSync("portal", { recursive: true });
-  fs.writeFileSync("portal/deployment.js", `window.ARCOS_DEPLOYMENT = ${JSON.stringify({ ...out, rpc: network.name === "amoy" ? "https://rpc-amoy.polygon.technology" : (network.config.url || "http://127.0.0.1:8545"), explorer: network.name === "amoy" ? "https://amoy.polygonscan.com" : "" })};\n`);
+  fs.writeFileSync("portal/deployment.js", `window.ARCOS_DEPLOYMENT = ${JSON.stringify({ ...out, rpc: network.name === "amoy" ? "https://polygon-amoy-bor-rpc.publicnode.com" : (network.config.url || "http://127.0.0.1:8545"), explorer: network.name === "amoy" ? "https://amoy.polygonscan.com" : "" })};\n`);
   console.log(`Saved deployments/${network.name}.json, portal/deployment.js and abi/*.json`);
   if (network.name === "amoy") {
     console.log(`\nExplorer: https://amoy.polygonscan.com/address/${core.addr}`);

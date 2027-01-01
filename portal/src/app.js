@@ -2,7 +2,7 @@
 'use strict';
 const E=ethers,$=id=>document.getElementById(id);
 const ABI=window.__ABI;
-const AMOY={id:80002,hex:'0x13882',rpc:'https://rpc-amoy.polygon.technology',explorer:'https://amoy.polygonscan.com'};
+const AMOY={id:80002,hex:'0x13882',rpc:'https://polygon-amoy-bor-rpc.publicnode.com',explorer:'https://amoy.polygonscan.com'};
 const S={cfg:{},prov:null,signer:null,acct:null,chainId:null,c:{},id:null,tok:null,req:null,tab:'connect'};
 const coder=E.AbiCoder.defaultAbiCoder(),ZH=E.ZeroHash,ZA=E.ZeroAddress;
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
