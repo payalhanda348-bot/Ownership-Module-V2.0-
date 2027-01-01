@@ -1,0 +1,1070 @@
+[
+  {
+    "inputs": [
+      {
+        "internalType": "address",
+        "name": "core_",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "nonpayable",
+    "type": "constructor"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "which",
+        "type": "string"
+      }
+    ],
+    "name": "InvariantBroken",
+    "type": "error"
+  },
+  {
+    "inputs": [],
+    "name": "IsSuspended",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "string",
+        "name": "why",
+        "type": "string"
+      }
+    ],
+    "name": "NotAllowed",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint16",
+        "name": "requiredAbove",
+        "type": "uint16"
+      },
+      {
+        "internalType": "uint16",
+        "name": "held",
+        "type": "uint16"
+      }
+    ],
+    "name": "NotAuthorized",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint8",
+        "name": "domain",
+        "type": "uint8"
+      },
+      {
+        "internalType": "uint64",
+        "name": "requested",
+        "type": "uint64"
+      },
+      {
+        "internalType": "uint64",
+        "name": "current",
+        "type": "uint64"
+      }
+    ],
+    "name": "StaleVersion",
+    "type": "error"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint8",
+        "name": "stage",
+        "type": "uint8"
+      }
+    ],
+    "name": "WrongStage",
+    "type": "error"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "tokenId",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint256",
+        "name": "index",
+        "type": "uint256"
+      }
+    ],
+    "name": "AgreementEnded",
+    "type": "event"
+  },
+  {
+    "anonymous": false,
+    "inputs": [
+      {
+        "indexed": true,
+        "internalType": "uint256",
+        "name": "tokenId",
+        "type": "uint256"
+      },
+      {
+        "indexed": false,
+        "internalType": "string",
+        "name": "action",
+        "type": "string"
+      },
+      {
+        "indexed": false,
+        "internalType": "address[]",
+        "name": "approvers",
+        "type": "address[]"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint8",
+        "name": "written",
+        "type": "uint8"
+      },
+      {
+        "indexed": false,
+        "internalType": "uint64[3]",
+        "name": "versions",
+        "type": "uint64[3]"
+      }
+    ],
+    "name": "Transition",
+    "type": "event"
+  },
+  {
+    "inputs": [],
+    "name": "A_ACCEPT",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "A_ACT",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "A_CUSTODY",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "A_DELEGATE",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "A_EXTEND",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "A_RENT",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "A_REVOKE",
+    "outputs": [
+      {
+        "internalType": "bytes32",
+        "name": "",
+        "type": "bytes32"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "MAX_AGREEMENTS",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "id",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint64[3]",
+        "name": "v",
+        "type": "uint64[3]"
+      },
+      {
+        "internalType": "uint256",
+        "name": "idx",
+        "type": "uint256"
+      }
+    ],
+    "name": "accept",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "id",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint64[3]",
+        "name": "v",
+        "type": "uint64[3]"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "scope",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "uint256",
+        "name": "value",
+        "type": "uint256"
+      },
+      {
+        "internalType": "address",
+        "name": "counterparty",
+        "type": "address"
+      }
+    ],
+    "name": "actAsDelegate",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "id",
+        "type": "uint256"
+      }
+    ],
+    "name": "agreementCount",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "id",
+        "type": "uint256"
+      }
+    ],
+    "name": "benefitRecipient",
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "party",
+        "type": "address"
+      },
+      {
+        "internalType": "bool",
+        "name": "toOwners",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "id",
+        "type": "uint256"
+      }
+    ],
+    "name": "bump",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "id",
+        "type": "uint256"
+      },
+      {
+        "internalType": "address",
+        "name": "who",
+        "type": "address"
+      }
+    ],
+    "name": "canUse",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [],
+    "name": "core",
+    "outputs": [
+      {
+        "internalType": "contract ICore",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "id",
+        "type": "uint256"
+      }
+    ],
+    "name": "custodianOf",
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "id",
+        "type": "uint256"
+      },
+      {
+        "internalType": "address",
+        "name": "who",
+        "type": "address"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "action",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "bytes",
+        "name": "data",
+        "type": "bytes"
+      }
+    ],
+    "name": "decide",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "allowed",
+        "type": "bool"
+      },
+      {
+        "internalType": "enum AuthorityRoot.Shape",
+        "name": "shape",
+        "type": "uint8"
+      },
+      {
+        "internalType": "string",
+        "name": "reason",
+        "type": "string"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "id",
+        "type": "uint256"
+      },
+      {
+        "internalType": "bytes32",
+        "name": "action",
+        "type": "bytes32"
+      },
+      {
+        "internalType": "bytes",
+        "name": "data",
+        "type": "bytes"
+      },
+      {
+        "internalType": "uint64[3]",
+        "name": "v",
+        "type": "uint64[3]"
+      },
+      {
+        "internalType": "uint256",
+        "name": "deadline",
+        "type": "uint256"
+      },
+      {
+        "internalType": "address[]",
+        "name": "signers",
+        "type": "address[]"
+      },
+      {
+        "internalType": "bytes[]",
+        "name": "sigs",
+        "type": "bytes[]"
+      }
+    ],
+    "name": "executeJoint",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "id",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint64[3]",
+        "name": "v",
+        "type": "uint64[3]"
+      },
+      {
+        "internalType": "uint256",
+        "name": "idx",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint64",
+        "name": "extra",
+        "type": "uint64"
+      }
+    ],
+    "name": "extend",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "id",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint256",
+        "name": "idx",
+        "type": "uint256"
+      }
+    ],
+    "name": "getAgreement",
+    "outputs": [
+      {
+        "components": [
+          {
+            "internalType": "enum ARCOSAgreements.Kind",
+            "name": "kind",
+            "type": "uint8"
+          },
+          {
+            "internalType": "address",
+            "name": "party",
+            "type": "address"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "scope",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "uint64",
+            "name": "until",
+            "type": "uint64"
+          },
+          {
+            "internalType": "bool",
+            "name": "ended",
+            "type": "bool"
+          },
+          {
+            "internalType": "bool",
+            "name": "accepted",
+            "type": "bool"
+          },
+          {
+            "internalType": "enum ARCOSAgreements.EndBy",
+            "name": "endBy",
+            "type": "uint8"
+          },
+          {
+            "internalType": "enum ARCOSAgreements.Benefit",
+            "name": "benefit",
+            "type": "uint8"
+          },
+          {
+            "internalType": "bool",
+            "name": "follows",
+            "type": "bool"
+          },
+          {
+            "internalType": "enum ARCOSAgreements.Policy",
+            "name": "policy",
+            "type": "uint8"
+          },
+          {
+            "internalType": "enum ARCOSAgreements.Purpose",
+            "name": "purpose",
+            "type": "uint8"
+          },
+          {
+            "internalType": "uint256",
+            "name": "valueCap",
+            "type": "uint256"
+          },
+          {
+            "internalType": "address",
+            "name": "counterparty",
+            "type": "address"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "docRef",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "feeRef",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "uint256",
+            "name": "licence",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bool",
+            "name": "nonExclusive",
+            "type": "bool"
+          },
+          {
+            "internalType": "address[]",
+            "name": "delegators",
+            "type": "address[]"
+          }
+        ],
+        "internalType": "struct ARCOSAgreements.Agreement",
+        "name": "",
+        "type": "tuple"
+      },
+      {
+        "internalType": "bool",
+        "name": "live",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "id",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint64[3]",
+        "name": "v",
+        "type": "uint64[3]"
+      },
+      {
+        "components": [
+          {
+            "internalType": "address",
+            "name": "party",
+            "type": "address"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "scope",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "uint64",
+            "name": "until",
+            "type": "uint64"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "feeRef",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "enum ARCOSAgreements.EndBy",
+            "name": "endBy",
+            "type": "uint8"
+          },
+          {
+            "internalType": "enum ARCOSAgreements.Benefit",
+            "name": "benefit",
+            "type": "uint8"
+          },
+          {
+            "internalType": "bool",
+            "name": "follows",
+            "type": "bool"
+          },
+          {
+            "internalType": "enum ARCOSAgreements.Policy",
+            "name": "policy",
+            "type": "uint8"
+          },
+          {
+            "internalType": "enum ARCOSAgreements.Purpose",
+            "name": "purpose",
+            "type": "uint8"
+          },
+          {
+            "internalType": "uint256",
+            "name": "valueCap",
+            "type": "uint256"
+          },
+          {
+            "internalType": "address",
+            "name": "counterparty",
+            "type": "address"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "docRef",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "bool",
+            "name": "needsAcceptance",
+            "type": "bool"
+          },
+          {
+            "internalType": "uint256",
+            "name": "licence",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bool",
+            "name": "nonExclusive",
+            "type": "bool"
+          }
+        ],
+        "internalType": "struct ARCOSAgreements.NewAgreement",
+        "name": "n",
+        "type": "tuple"
+      }
+    ],
+    "name": "grantCustody",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "id",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint64[3]",
+        "name": "v",
+        "type": "uint64[3]"
+      },
+      {
+        "components": [
+          {
+            "internalType": "address",
+            "name": "party",
+            "type": "address"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "scope",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "uint64",
+            "name": "until",
+            "type": "uint64"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "feeRef",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "enum ARCOSAgreements.EndBy",
+            "name": "endBy",
+            "type": "uint8"
+          },
+          {
+            "internalType": "enum ARCOSAgreements.Benefit",
+            "name": "benefit",
+            "type": "uint8"
+          },
+          {
+            "internalType": "bool",
+            "name": "follows",
+            "type": "bool"
+          },
+          {
+            "internalType": "enum ARCOSAgreements.Policy",
+            "name": "policy",
+            "type": "uint8"
+          },
+          {
+            "internalType": "enum ARCOSAgreements.Purpose",
+            "name": "purpose",
+            "type": "uint8"
+          },
+          {
+            "internalType": "uint256",
+            "name": "valueCap",
+            "type": "uint256"
+          },
+          {
+            "internalType": "address",
+            "name": "counterparty",
+            "type": "address"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "docRef",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "bool",
+            "name": "needsAcceptance",
+            "type": "bool"
+          },
+          {
+            "internalType": "uint256",
+            "name": "licence",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bool",
+            "name": "nonExclusive",
+            "type": "bool"
+          }
+        ],
+        "internalType": "struct ARCOSAgreements.NewAgreement",
+        "name": "n",
+        "type": "tuple"
+      }
+    ],
+    "name": "grantDelegation",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "id",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint64[3]",
+        "name": "v",
+        "type": "uint64[3]"
+      },
+      {
+        "components": [
+          {
+            "internalType": "address",
+            "name": "party",
+            "type": "address"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "scope",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "uint64",
+            "name": "until",
+            "type": "uint64"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "feeRef",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "enum ARCOSAgreements.EndBy",
+            "name": "endBy",
+            "type": "uint8"
+          },
+          {
+            "internalType": "enum ARCOSAgreements.Benefit",
+            "name": "benefit",
+            "type": "uint8"
+          },
+          {
+            "internalType": "bool",
+            "name": "follows",
+            "type": "bool"
+          },
+          {
+            "internalType": "enum ARCOSAgreements.Policy",
+            "name": "policy",
+            "type": "uint8"
+          },
+          {
+            "internalType": "enum ARCOSAgreements.Purpose",
+            "name": "purpose",
+            "type": "uint8"
+          },
+          {
+            "internalType": "uint256",
+            "name": "valueCap",
+            "type": "uint256"
+          },
+          {
+            "internalType": "address",
+            "name": "counterparty",
+            "type": "address"
+          },
+          {
+            "internalType": "bytes32",
+            "name": "docRef",
+            "type": "bytes32"
+          },
+          {
+            "internalType": "bool",
+            "name": "needsAcceptance",
+            "type": "bool"
+          },
+          {
+            "internalType": "uint256",
+            "name": "licence",
+            "type": "uint256"
+          },
+          {
+            "internalType": "bool",
+            "name": "nonExclusive",
+            "type": "bool"
+          }
+        ],
+        "internalType": "struct ARCOSAgreements.NewAgreement",
+        "name": "n",
+        "type": "tuple"
+      }
+    ],
+    "name": "grantRental",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "id",
+        "type": "uint256"
+      }
+    ],
+    "name": "hasOpen",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "id",
+        "type": "uint256"
+      }
+    ],
+    "name": "onHolderChanged",
+    "outputs": [
+      {
+        "internalType": "bool",
+        "name": "ended",
+        "type": "bool"
+      }
+    ],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "id",
+        "type": "uint256"
+      },
+      {
+        "internalType": "uint64[3]",
+        "name": "v",
+        "type": "uint64[3]"
+      },
+      {
+        "internalType": "uint256",
+        "name": "idx",
+        "type": "uint256"
+      }
+    ],
+    "name": "revoke",
+    "outputs": [],
+    "stateMutability": "nonpayable",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "id",
+        "type": "uint256"
+      }
+    ],
+    "name": "userExpires",
+    "outputs": [
+      {
+        "internalType": "uint256",
+        "name": "",
+        "type": "uint256"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "id",
+        "type": "uint256"
+      }
+    ],
+    "name": "userOf",
+    "outputs": [
+      {
+        "internalType": "address",
+        "name": "",
+        "type": "address"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  },
+  {
+    "inputs": [
+      {
+        "internalType": "uint256",
+        "name": "id",
+        "type": "uint256"
+      }
+    ],
+    "name": "version",
+    "outputs": [
+      {
+        "internalType": "uint64",
+        "name": "",
+        "type": "uint64"
+      }
+    ],
+    "stateMutability": "view",
+    "type": "function"
+  }
+]

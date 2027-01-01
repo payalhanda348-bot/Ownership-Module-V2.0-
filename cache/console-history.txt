@@ -1,0 +1,154 @@
+.exit
+console.log(await ethers.provider.getNetwork());
+console.log(JSON.stringify(abiVer.filter(x => x.name === "setCore"), null, 2));
+console.log(JSON.stringify(abiCore.filter(x => ["setModules", "setExtensions"].includes(x.name)), null, 2));
+console.log("Verification core:", await ver.core());
+console.log("Verification admin:", await ver.admin());
+const ver = await ethers.getContractAt("ARCOSVerification", "0x26E4EEd0d63E66079a8ee239cfDf2A650A4075A6");
+console.log("Ownership admin:", await core.admin());
+console.log(abiVer.filter(x => x.type === "function").map(x => x.name));
+const abiVer = (await artifacts.readArtifact("ARCOSVerification")).abi;
+console.log(abiCore.filter(x => ["setModules", "setExtensions", "admin"].includes(x.name)));
+console.log("Settlement:", await core.settlement());
+console.log("Extensions:", await core.ext());
+console.log("Rights:", await core.rights());
+console.log("Agreements:", await core.agreements());
+console.log("Verification:", await core.verification());
+const core = await ethers.getContractAt("ARCOSOwnership", "0x3Dd0c1E6B69BD74979272873feC2C1fBcDeA170c");
+console.log(abiCore.filter(x => x.type === "function").map(x => x.name));
+const abiCore = (await artifacts.readArtifact("ARCOSOwnership")).abi;
+console.log("Fifth transaction nonce:", tx5.nonce);
+console.log("Fifth transaction sender:", tx5.from);
+const tx5 = await ethers.provider.getTransaction(hashes[4]);
+console.log("Pending nonce:", await ethers.provider.getTransactionCount(signer.address, "pending"));
+console.log("Latest nonce:", await ethers.provider.getTransactionCount(signer.address, "latest"));
+console.log("Signer:", signer.address);
+const [signer] = await ethers.getSigners();
+console.log("Pending nonce:", await ethers.provider.getTransactionCount(wallet.address, "pending"));
+console.log("Latest nonce:", await ethers.provider.getTransactionCount(wallet.address, "latest"));
+console.log(txInfo);
+}));
+  };
+    block: rc?.blockNumber
+    contractAddress: rc?.contractAddress,
+    status: rc?.status,
+    nonce: tx?.nonce,
+  return {
+  const rc = await ethers.provider.getTransactionReceipt(h);
+  const tx = await ethers.provider.getTransaction(h);
+const txInfo = await Promise.all(hashes.map(async (h) => {
+const r5 = await ethers.provider.getTransactionReceipt(hashes[4]); console.log(r5 && {status:r5.status, contractAddress:r5.contractAddress, blockNumber:r5.blockNumber});
+const r4 = await ethers.provider.getTransactionReceipt(hashes[3]); console.log(r4 && {status:r4.status, contractAddress:r4.contractAddress, blockNumber:r4.blockNumber});
+const r3 = await ethers.provider.getTransactionReceipt(hashes[2]); console.log(r3 && {status:r3.status, contractAddress:r3.contractAddress, blockNumber:r3.blockNumber});
+const r2 = await ethers.provider.getTransactionReceipt(hashes[1]); console.log(r2 && {status:r2.status, contractAddress:r2.contractAddress, blockNumber:r2.blockNumber});
+const r1 = await ethers.provider.getTransactionReceipt(hashes[0]); console.log(r1 && {status:r1.status, contractAddress:r1.contractAddress, blockNumber:r1.blockNumber});
+}
+  }
+    console.log(hash, "RPC request failed");
+  } catch (error) {
+    } : "No receipt");
+      blockNumber: receipt.blockNumber
+      contractAddress: receipt.contractAddress,
+      status: receipt.status,
+    console.log(hash, receipt ? {
+    const receipt = await ethers.provider.getTransactionReceipt(hash);
+  try {
+for (const hash of hashes) {
+];
+  "0x78f59a5fe95bc1f0bfdb0b1499f31843facd5d5288e24b03e581140476666134"
+  "0xead021537f266460a1ea5c75d2ca17b17dabe3b8059e29c6ee62807583ef053a",
+  "0xe6a1b756c829ba7f652dfcf81c806a391bbaaebbcd13af50f162cf044a3daacf",
+  "0x989caee8e7d57f180780be5b750a4a5e6de3d24787d48af666433136567edc5d",
+  "0x7c98e70ac4773360a323cfb86a0743ae5f46006dc0e9447f68c9061b7f164e66",
+const hashes = [
+}
+  }
+    console.log(hash, "RPC request failed");
+  } catch (error) {
+    } : "No receipt");
+      blockNumber: receipt.blockNumber
+      contractAddress: receipt.contractAddress,
+      status: receipt.status,
+    console.log(hash, receipt ? {
+    const receipt = await ethers.provider.getTransactionReceipt(hash);
+  try {
+for (const hash of hashes) {
+];
+  "0x78f59a5fe95bc1f0bfdb0b1499f31843facd5d5288e24b03e581140476666134"
+  "0xead021537f266460a1ea5c75d2ca17b17dabe3b8059e29c6ee62807583ef053a",
+  "0xe6a1b756c829ba7f652dfcf81c806a391bbaaebbcd13af50f162cf044a3daacf",
+  "0x989caee8e7d57f180780be5b750a4a5e6de3d24787d48af666433136567edc5d",
+  "0x7c98e70ac4773360a323cfb86a0743ae5f46006dc0e9447f68c9061b7f164e66",
+const hashes = [
+console.log("Block timestamp:", new Date(Number(block.timestamp) * 1000));
+console.log("Latest block:", latest);
+const block = await ethers.provider.getBlock(latest);
+const latest = await ethers.provider.getBlockNumber();
+}
+  console.log(address, (code.length - 2) / 2);
+  const code = await ethers.provider.getCode(address);
+for (const address of addresses) {
+];
+  "0xE7675be06C6262746d0368B6811e0ab4f4b81C3b"
+  "0x609586B3E57079d1Ac2232e3d371123Ad0680AD4",
+const addresses = [
+console.log("Ownership runtime bytes:", (code.length - 2) / 2);
+);
+  "0x3Dd0c1E6B69BD74979272873feC2C1fBcDeA170c"
+const code = await ethers.provider.getCode(
+console.log(await ethers.provider.getBlockNumber());
+console.log(await ethers.provider.getNetwork());
+console.log("Receipt:", receipt);
+);
+  "0x78f59a5fe95bc1f0bfdb0b1499f31843facd5d5288e24b03e581140476666134"
+const receipt = await ethers.provider.getTransactionReceipt(
+console.log("Remaining POL:", ethers.formatEther(balance));
+const balance = await ethers.provider.getBalance(wallet.address);
+console.log("Latest block:", latest);
+const latest = await ethers.provider.getBlockNumber();
+console.log("Deployer:", wallet.address);
+const [wallet] = await ethers.getSigners();
+.exit
+}
+  console.log(address, "Runtime bytes:", (code.length - 2) / 2);
+  const code = await ethers.provider.getCode(address);
+for (const address of addresses) {
+];
+  "0xE7675be06C6262746d0368B6811e0ab4f4b81C3b"
+  "0x609586B3E57079d1Ac2232e3d371123Ad0680AD4",
+  "0x3Dd0c1E6B69BD74979272873feC2C1fBcDeA170c",
+  "0x26E4EEd0d63E66079a8ee239cfDf2A650A4075A6",
+const addresses = [
+.exit
+}
+  } : "No receipt yet");
+    contractAddress: r.contractAddress
+    blockNumber: r.blockNumber,
+    status: r.status,
+  console.log(h, r ? {
+  const r = await ethers.provider.getTransactionReceipt(h);
+for (const h of hashes) {
+];
+"0x78f59a5fe95bc1f0bfdb0b1499f31843facd5d5288e24b03e581140476666134"
+"0xead021537f266460a1ea5c75d2ca17b17dabe3b8059e29c6ee62807583ef053a",
+"0xe6a1b756c829ba7f652dfcf81c806a391bbaaebbcd13af50f162cf044a3daacf",
+"0x989caee8e7d57f180780be5b750a4a5e6de3d24787d48af666433136567edc5d",
+"0x7c98e70ac4773360a323cfb86a0743ae5f46006dc0e9447f68c9061b7f164e66",
+const hashes = [
+.exit
+console.log("POL balance:", ethers.formatEther(balance))
+ethers.formatEther(balance)console.log("POL balance:", ethers.formatEther(balance))
+const balance = await ethers.provider.getBalance(wallet.address)
+console.log("Wallet:", wallet.address)
+const [wallet] = await ethers.getSigners()
+await ethers.provider.getNetwork()
+.exit
+await ethers.provider.getNetwork()
+.exit
+await ethers.provider.getNetwork()
+.exit
+await ethers.provider.getNetwork()
+.exit
+npx hardhat console --network amoy
+await ethers.provider.getNetwork()
+.help

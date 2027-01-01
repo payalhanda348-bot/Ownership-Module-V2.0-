@@ -1,0 +1,72 @@
+<section class="card hl" id="x-kind">
+  <div class="dom"><h2>Token type</h2><span class="pill" id="x-kind-pill"></span></div>
+  <p class="s">The same Ownership Module rules apply to every type. The type is a label the token holder sets once, and it shows in the token's description. A suggested way to use each type is shown below.</p>
+  <div id="x-kind-info"></div>
+</section>
+
+<section class="card" id="x-pay">
+  <div class="dom"><h2>Payments (Settlement)</h2><span class="pill" id="x-pay-pill"></span></div>
+  <p class="s">Layer 2 token payments only. Settlement accepts the listed token and never the native coin. Money goes in, is split to the owners by share at that moment, and each owner withdraws their own part. It cannot move a token or a share.</p>
+  <div id="x-pay-token"></div>
+  <div class="btns"><button class="ghost" data-do="xfaucet">Get 1,000 test USD</button><button class="ghost" data-do="xapprove">Allow Settlement to take test USD</button></div>
+  <h3>Record a price</h3>
+  <p class="s">An owner records what is to be paid, by whom and why. A sale or transfer is refused until its record is paid.</p>
+  <label for="x-pr-purpose">Purpose</label>
+  <select id="x-pr-purpose"><option value="0">Sale (whole-token price, split by share)</option><option value="3">Assignment</option><option value="1">Rental fee</option><option value="2">Licence fee</option><option value="4">Buy-sell price (paid to the seller alone)</option><option value="5">Other</option></select>
+  <label for="x-pr-amt">Amount in test USD</label><input id="x-pr-amt" inputmode="decimal" placeholder="100">
+  <label for="x-pr-payer">Named payer (blank = anyone may pay)</label><input id="x-pr-payer" placeholder="0x…">
+  <label for="x-pr-to">Payee (only for a buy-sell price: the seller)</label><input id="x-pr-to" placeholder="0x…">
+  <label for="x-pr-ref">Reference (a link or text; the same reference is used again as the sale reference)</label><input id="x-pr-ref" value="sale-1">
+  <label for="x-pr-days">Days to pay (1 to 365)</label><input id="x-pr-days" inputmode="numeric" value="7">
+  <button data-do="xrecord">Record the price</button>
+  <h3>Record an obligation</h3>
+  <p class="s">An owner owes the others an amount by a time (a capital call, a fee). The payer must accept it. If an accepted obligation is missed, the owners at or above the buyout line may start a forced sale of the payer's whole share at the price per 1% written here now. Paying late still cures it.</p>
+  <label for="x-ob-payer">Owner who owes it</label><input id="x-ob-payer" placeholder="0x…">
+  <label for="x-ob-amt">Amount in test USD</label><input id="x-ob-amt" inputmode="decimal" placeholder="50">
+  <label for="x-ob-min">Due in how many minutes (1 minute to 365 days)</label><input id="x-ob-min" inputmode="numeric" value="3">
+  <label for="x-ob-fp">Forced-sale price per 1% in test USD, fixed now</label><input id="x-ob-fp" inputmode="decimal" placeholder="10">
+  <label for="x-ob-ref">Reference</label><input id="x-ob-ref" value="capital-call-1">
+  <button data-do="xoblige">Record the obligation</button>
+  <h3>Records of this token</h3>
+  <div id="x-pay-list"><span class="empty">Open a token to see its records.</span></div>
+  <h3>Pay income to the token</h3>
+  <p class="s">Rental, licence or royalty income. No record is needed. It is split to the owners by their share now.</p>
+  <label for="x-in-amt">Amount in test USD</label><input id="x-in-amt" inputmode="decimal" placeholder="10">
+  <label for="x-in-purpose">Kind of income</label><select id="x-in-purpose"><option value="1">Rental</option><option value="2">Licence</option><option value="5">Other</option></select>
+  <button data-do="xincome">Pay income</button>
+  <h3>What you are owed</h3>
+  <div id="x-pay-owed"></div>
+</section>
+
+<section class="card" id="x-offer">
+  <div class="dom"><h2>Buy-sell offer and forced sale</h2><span class="pill" id="x-offer-pill"></span></div>
+  <p class="s">An owner at or above the buyout line offers a price per 1% to another owner. The holdout sells, or buys the offerer out at the same price. Silence for the whole answer window counts as selling. A forced sale is the same, started because an accepted obligation was missed: the payer cannot buy out in return. Payment is made in Settlement, and the share moves only after it.</p>
+  <div id="x-offer-state"></div>
+  <div id="x-offer-do"></div>
+  <h3>Make an offer</h3>
+  <label for="x-of-to">Holdout (another owner)</label><input id="x-of-to" placeholder="0x…">
+  <label for="x-of-price">Price per 1% in test USD</label><input id="x-of-price" inputmode="decimal" placeholder="10">
+  <label for="x-of-ref">Reference for the price</label><input id="x-of-ref" value="offer-1">
+  <button data-do="xmakeoffer">Make the offer</button>
+  <h3>Start a forced sale</h3>
+  <label for="x-br-rec">Number of the accepted, overdue obligation record</label><input id="x-br-rec" inputmode="numeric" placeholder="1">
+  <button data-do="xbreach">Start the forced sale</button>
+</section>
+
+<section class="card" id="x-rec">
+  <div class="dom"><h2>Guardian recovery</h2><span class="pill" id="x-rec-pill"></span></div>
+  <p class="s">If an owner loses a key, two of three guardians can start a recovery. A waiting period runs, the owner can cancel while their key still works, and then anyone commits. The owner's whole share moves to the new key.</p>
+  <div id="x-rec-state"></div>
+  <h3>Set guardians (token holder, once)</h3>
+  <label for="x-g1">Guardian 1</label><input id="x-g1" placeholder="0x… not an owner">
+  <label for="x-g2">Guardian 2</label><input id="x-g2" placeholder="0x…">
+  <label for="x-g3">Guardian 3</label><input id="x-g3" placeholder="0x…">
+  <label for="x-gw">Waiting period in seconds (this deployment allows the range shown above)</label><input id="x-gw" inputmode="numeric" value="120">
+  <div class="btns"><button data-do="xsetguard">Set guardians</button><button class="ghost" data-do="xreqguard">Request a change</button></div>
+  <h3>Guardian: approve a recovery</h3>
+  <label for="x-rc-owner">Owner whose key is lost</label><input id="x-rc-owner" placeholder="0x…">
+  <label for="x-rc-new">New key</label><input id="x-rc-new" placeholder="0x…">
+  <button data-do="xapproverec">Approve recovery</button>
+  <div class="btns"><button class="ghost" data-do="xcancelrec">Owner: cancel recovery</button><button class="ghost" data-do="xcommitrec">Commit after the wait</button></div>
+  <div class="btns"><button class="ghost" data-do="xcancelguard">Cancel guardian change</button><button class="ghost" data-do="xapplyguard">Apply guardian change</button></div>
+</section>

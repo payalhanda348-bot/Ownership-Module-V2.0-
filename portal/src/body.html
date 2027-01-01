@@ -1,0 +1,220 @@
+<div id="bar"><div class="in"><span class="logo">ARCOS</span><span class="pill" id="net-pill">No wallet</span><span class="pill" id="acct-pill">Not connected</span><button id="top-connect" data-do="connect">Connect wallet</button></div></div>
+<main>
+<div id="chain-banner"></div>
+<h1>Ownership Module: governed state</h1>
+<p class="s">Governed State has three parts: A Ownership, B Agreements and Relationships, and C Rights over the Work. The Authority Root is not part of it. The root holds the versions (D) and its authority is read from the governed state and never stored. This page reads the contracts live. Make a change at the bottom, and your wallet signs it.</p>
+<div class="testnote" id="testnote">Test deployment. The tokens have no value, nothing here is audited, and nothing here is legal advice.</div>
+
+<section class="card">
+  <h2>Open a token</h2>
+  <label for="tk-id">Token number</label>
+  <input id="tk-id" inputmode="numeric" placeholder="1">
+  <button data-do="open">Open the token</button>
+  <h3>Recent tokens</h3>
+  <div class="recs" id="tk-recent"><span class="empty">Connect to a deployment to see tokens.</span></div>
+</section>
+
+<section class="card hl" id="mintbox">
+  <h2>Mint a test token</h2>
+  <p class="s">Start a new token of your own. Nothing here has any value. On the test network anyone can mint, up to the limits below. Minting opens the new token here.</p>
+  <label for="mt-kind">Type of token</label>
+  <select id="mt-kind" data-change="preset"><option value="1">ART NFT: a work of art with rights (copyright, licences, rentals)</option><option value="2">Membership NFT: access to something, held by a group or one member</option><option value="3">AI Agent NFT: an agent that others operate under a delegation</option></select>
+  <button class="ghost" data-do="preset" style="margin-top:6px">Fill in an example for this type</button>
+  <label for="mt-name">Token name (kept in this browser only)</label>
+  <input id="mt-name" value="Dawn">
+  <label for="mt-to">First owner (holds 100%). Leave blank for your own wallet</label>
+  <input id="mt-to" placeholder="0x…">
+  <label for="mt-ref">The asset it covers (a pointer: content hash or link. The Verification registry decides whether it is genuine)</label>
+  <input id="mt-ref" value="ipfs://dawn-content-hash">
+  <label for="mt-mode">What the token carries (fixed at mint)</label>
+  <select id="mt-mode"><option value="0">Separate: the token carries no IP. The named holders keep it.</option><option value="1">Attached: the token is meant to carry the IP. Each right moves only through its own assignment.</option></select>
+  <label for="mt-h0">Who holds each IP right today (wallet addresses, blank for none). In order: copyright, trademark, patent, design.</label>
+  <input id="mt-h0" placeholder="Copyright holder 0x…" aria-label="Copyright holder">
+  <input id="mt-h1" placeholder="Trademark holder 0x…" aria-label="Trademark holder" style="margin-top:4px">
+  <input id="mt-h2" placeholder="Patent holder 0x…" aria-label="Patent holder" style="margin-top:4px">
+  <input id="mt-h3" placeholder="Design holder 0x…" aria-label="Design holder" style="margin-top:4px">
+  <label class="ck"><input type="checkbox" id="mt-samp" checked><span>Add sample attestations for the owner, the asset and the rights claim (test mode only). Without them the token stays “Minted, waiting for verification” until you attest in the Verification module.</span></label>
+  <button data-do="mint">Mint the token</button>
+  <div id="mt-info" style="margin-top:10px"></div>
+</section>
+
+<div id="tokarea" hidden>
+<section class="card">
+  <div class="dom"><h2>A. Ownership</h2><span class="pill" id="a-ver"></span></div>
+  <div class="m">Token holder (what <code>ownerOf</code> returns). A representative for outside systems. It has no authority of its own. All authority comes from the ownership interests below.</div>
+  <div class="big" id="ownbig"></div>
+  <p class="s" id="ownsub"></p>
+  <div class="bar" id="ownbar"></div>
+  <h3>Each owner</h3>
+  <ul id="owners"></ul>
+  <h3>Who decides what (computed from the shares)</h3>
+  <ul id="tiers"></ul>
+  <h3>Each owner’s entitlement (computed, never stored)</h3>
+  <p class="s" style="margin:2px 0 4px">Owning shares means a claim on the benefit, even without the power to decide. The module states the share. Payment is made outside it, by the Economic module.</p>
+  <ul id="entl"></ul>
+  <h3>Known limits of shared ownership (v1)</h3>
+  <ul id="limits"></ul>
+  <div class="m" style="margin-top:8px">Transfer lock (in the token itself)</div>
+  <p class="s">The ERC-721 refuses every transfer, mint and burn path unless the Ownership Module opens the lock, and the module opens it only for a change the Authority Root has approved. The holder above can change in no other way.</p>
+  <button class="ghost" data-do="tlock">Try to move the token directly, as a marketplace would</button>
+  <p class="s" id="tlres" role="status" style="margin-top:8px"></p>
+  <div class="m">Verification result (read here from the separate Verification module, never stored here). It covers the owner, the token, the asset and the rights claim. The module itself, with its attesters and evidence, is the Verification module section below.</div>
+  <ul id="vlist" style="margin-top:6px"></ul>
+</section>
+
+<section class="card">
+  <h2>B. Agreements and Relationships</h2>
+  <p class="s">Rental and temporary use, custody and safeguarding, and delegation of authority. The owners approve each one. Empty means the holder has everything.</p>
+  <h3>Rules settled for agreements</h3>
+  <ul style="font-size:13px">
+    <li><b>Rental at a sale:</b> a rental stays with the token only if it was created that way. Otherwise it ends at the sale.</li>
+    <li><b>Holding, using and acting are three different things:</b> custody means holding the token and gives no right to use it. A rental gives use. An exclusive rental has one user at a time. Non-exclusive rentals can run side by side, but never together with an exclusive one. A delegation lets someone act for the owner on a named action. A custodian can also be a renter or a delegate, but only if that agreement exists separately.</li>
+    <li><b>Money stays outside:</b> custody is safekeeping only. Loan security and sale escrow are financial arrangements, so they are not in the ownership module. A rental carries a fee reference, not a price.</li>
+    <li><b>A delegation never follows the token</b> to a new owner.</li>
+  </ul>
+  <h3>Who can do what now (computed, never stored)</h3>
+  <ul id="now"></ul>
+  <h3>Rental and temporary use</h3>
+  <ul id="b-rent"></ul>
+  <h3>Custody and safeguarding</h3>
+  <ul id="b-cust"></ul>
+  <h3>Delegation of authority</h3>
+  <ul id="b-del"></ul>
+</section>
+
+<section class="card">
+  <h2>C. Rights over the Work</h2>
+  <p class="s">Intellectual property: copyright, trademark, patent and design. Each right has its own holder, who approves its own records.</p>
+  <div style="border:1px solid var(--acc);border-radius:10px;padding:10px;margin:8px 0">
+    <h3 style="margin-top:0">What this token carries</h3>
+    <p class="s" id="cmode" style="margin:6px 0"></p>
+    <ul id="carry"></ul>
+  </div>
+  <h3>Licenses and legal agreements</h3>
+  <ul id="recs2"></ul>
+  <h3>Rights holder claim (Verification)</h3>
+  <ul id="c-claims"></ul>
+  <h3>Where the module stops: Copyright and Licensing</h3>
+  <ul style="font-size:13px"><li>The module records who holds a right, who signed an assignment or a licence, and when. It cannot decide whether an assignment or a registry entry is legally valid.</li><li>Trademark, patent and design exist only through registration, so each needs its registry reference.</li><li>Enforcing a licence in a court or collecting royalties is outside the module.</li></ul>
+</section>
+
+<section class="card">
+  <h2>Verification module: is it real?</h2>
+  <p class="s">A separate module. It answers one question: are the owner, the token, the asset and the rights claim genuine? It can mark each one verified or not. It cannot change an owner, a share or an agreement. Each statement comes from a named attester, with evidence and an end date, and it can be revoked. Its result is shown in Section A, and the Authority Root reads it before any change.</p>
+  <ul id="vm-status"></ul>
+  <h3>Attestations on record</h3>
+  <ul id="vm-list"></ul>
+  <div id="vm-quick"></div>
+  <h3>Add an attestation</h3>
+  <label for="va-s">What is being verified</label>
+  <select id="va-s" data-change="vfs"><option value="0">Owner</option><option value="1">Token</option><option value="2">Asset</option><option value="3">Rights claim</option></select>
+  <label for="va-k">Subject key (an owner is a wallet address, a token or rights claim is the token number, an asset is its fingerprint)</label>
+  <input id="va-k">
+  <label for="va-r">Evidence (link or text; stored only as a fingerprint. Never put personal data here)</label>
+  <input id="va-r" value="">
+  <label for="va-d">Valid for (days, 1 to 730)</label>
+  <input id="va-d" type="number" value="365">
+  <p class="s" id="va-who" style="margin:6px 0 0"></p>
+  <button data-do="attest">Record attestation</button>
+  <div id="vm-admin"></div>
+</section>
+
+<section class="card">
+  <h2>Recovery box: holds</h2>
+  <p class="s">A hold stops every action on one token while a succession or a dispute is settled outside the chain. It is placed by an approved authority, such as a court, with a reference and an end date, and only that authority can lift it. A hold can only stop. It cannot move or change anything. Holds are a function of the Recovery box inside the Ownership contract, not a separate module. Guardian recovery of a lost key is designed in the demo and is not built in the contracts yet.</p>
+  <ul id="rc-status"></ul>
+  <h3>Holds on record</h3>
+  <ul id="rc-list"></ul>
+  <h3>Place a hold</h3>
+  <div id="rc-form"></div>
+  <div id="rc-admin"></div>
+</section>
+
+<section class="card hl" id="changebox">
+  <h2>Make a change</h2>
+  <div class="step"><b>1</b>What do you want to do?</div>
+  <p class="s" id="ownnow" style="margin:4px 0"></p>
+  <div id="tk-act"></div>
+  <details id="sigbox">
+    <summary><b>Several people have to sign?</b> Create, sign and submit a request</summary>
+    <p class="s" style="margin-top:8px">A share needs the giver and the receiver. A sale needs every owner. One person creates the request, each signer pastes it here and signs in their own wallet, and anyone submits it with the signatures. Requests stop working the moment the token changes.</p>
+    <h3>The request you created</h3>
+    <div id="sg-req"><p class="empty">No request yet. Choose a change above and tick “several owners”.</p></div>
+    <h3>Sign a request</h3>
+    <label for="sg-in">Paste the request</label>
+    <textarea id="sg-in" spellcheck="false" placeholder='{"v":1,"chainId":…}'></textarea>
+    <div id="sg-sum"></div>
+    <button data-do="sign">Sign with my wallet</button>
+    <label for="sg-out">Your signature (send it to whoever submits)</label>
+    <textarea id="sg-out" readonly spellcheck="false" style="min-height:60px"></textarea>
+    <button class="ghost" data-do="copy" data-t="sg-out">Copy my signature</button>
+    <h3>Submit a request</h3>
+    <label for="sg-sub-req">The request</label>
+    <textarea id="sg-sub-req" spellcheck="false"></textarea>
+    <label for="sg-sub-sigs">Signatures, one per line</label>
+    <textarea id="sg-sub-sigs" spellcheck="false"></textarea>
+    <button data-do="submit">Submit with the signatures</button>
+  </details>
+</section>
+
+<!--EXT-->
+<section class="card">
+  <h2>Authority Root</h2>
+  <p class="s">The central authority-evaluation and state-transition mechanism. It reads the governed state (A to C) and holds the versions (D), evaluates authority, applies the lifecycle rules and preconditions, tests the invariants on a proposed state, and only then commits. Every change passes through it, and it reverts any change that writes a domain it did not read.</p>
+  <h3>Version (D), held by the Authority Root</h3>
+  <p class="s">Version is part of the root, not of the governed state (A, B and C). It holds a version for each domain and the rules version. An owner cannot change it. Signers approve against named versions, so a stale request is rejected.</p>
+  <ul id="dver"></ul>
+  <h3>Lifecycle</h3>
+  <p class="s" id="lcsum" style="margin:4px 0"></p>
+  <h3>State transitions (live, from History)</h3>
+  <p class="s">Only the transitions that have actually run appear here, one row per kind, newest first, with when they last ran.</p>
+  <ul id="trs"></ul>
+</section>
+
+<section class="card">
+  <h2>History (append-only)</h2>
+  <p class="s">Every accepted change, who approved it, which domains it wrote and the versions after it. A rejected change reverts on-chain and writes nothing, so it does not appear here.</p>
+  <ul id="hist" style="max-height:320px;overflow:auto"></ul>
+</section>
+</div>
+
+<section class="card">
+  <h2>Failure and recovery</h2>
+  <h3><span class="pill ok">Live in these contracts</span> When something fails</h3>
+  <ul>
+    <li>A rejected change writes nothing. The owner, shares and agreements stay exactly as they were.</li>
+    <li>If Verification fails or there is a Recovery hold, authority is suspended. Nothing can change until it clears.</li>
+    <li>A request built on an old version is rejected and has to be rebuilt on the current one.</li>
+  </ul>
+  <h3><span class="pill">Being built, not active</span> When the owner’s key is lost</h3>
+  <ul>
+    <li>The owner names a recovery wallet in advance.</li>
+    <li>If the key is lost, the recovery wallet asks to move the claim to a new address, and a delay starts.</li>
+    <li>The current owner can cancel during the delay. If nobody cancels, the claim moves when the delay ends.</li>
+    <li>Only the claim moves. The shares stay as they are.</li>
+    <li>Open design questions: who the recovery wallet may be, how long the delay lasts, how active agreements are treated, and whether shared tokens recover per owner or for the whole token.</li>
+  </ul>
+</section>
+
+<section class="card" id="p-connect">
+  <h2>Connection and deployment</h2>
+  <div id="cn-wallet"></div>
+  <h3>The deployment this page reads</h3>
+  <div id="cn-dep"></div>
+  <details><summary>Contract addresses and network</summary>
+    <label for="cfg-ownership">Ownership</label><input id="cfg-ownership" placeholder="0x…">
+    <label for="cfg-agreements">Agreements</label><input id="cfg-agreements" placeholder="0x…">
+    <label for="cfg-rights">Rights</label><input id="cfg-rights" placeholder="0x…">
+    <label for="cfg-verification">Verification</label><input id="cfg-verification" placeholder="0x…">
+    <label for="cfg-settlement">Settlement</label><input id="cfg-settlement" placeholder="0x…">
+    <label for="cfg-extension">Ownership extension</label><input id="cfg-extension" placeholder="0x…">
+    <label for="cfg-paymentToken">Payment token (layer 2)</label><input id="cfg-paymentToken" placeholder="0x…">
+    <label for="cfg-rpc">Public RPC address for reading</label><input id="cfg-rpc">
+    <label for="cfg-chainId">Chain number (Amoy is 80002)</label><input id="cfg-chainId">
+    <label for="cfg-firstBlock">First block of the deployment (speeds up History)</label><input id="cfg-firstBlock">
+    <label for="cfg-file">Or load deployments/amoy.json</label><input id="cfg-file" type="file" accept=".json,application/json">
+    <button data-do="savecfg">Save and check</button>
+  </details>
+</section>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>

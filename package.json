@@ -1,0 +1,27 @@
+{
+  "name": "arcos-ownership-amoy",
+  "version": "2.0.0",
+  "private": true,
+  "description": "ARCOS Ownership Module V2.0 and the Verification module. The Ownership Module is six contracts on one Authority Root: ownership (A), agreements (B), rights (C), the extension (buy-sell offer, guardian recovery), settlement (layer 2 token payments, obligations), plus the separate Verification module. TEST DEPLOYMENT ONLY.",
+  "scripts": {
+    "compile": "hardhat compile",
+    "test": "hardhat test",
+    "gas": "hardhat run scripts/gas.js",
+    "deploy:amoy": "hardhat run scripts/deploy.js --network amoy",
+    "prove:amoy": "hardhat run scripts/prove.js --network amoy",
+    "deploy:sepolia": "hardhat run scripts/deploy.js --network sepolia",
+    "prove-v20:amoy": "hardhat run scripts/prove-v20.js --network amoy",
+    "prove-v20": "hardhat run scripts/prove-v20.js"
+  },
+  "devDependencies": {
+    "@nomicfoundation/hardhat-ethers": "^3.0.8",
+    "@openzeppelin/contracts": "^5.0.2",
+    "chai": "^4.5.0",
+    "dotenv": "^16.4.5",
+    "ethers": "^6.13.0",
+    "hardhat": "^2.22.10"
+  },
+  "dependencies": {
+    "solc": "^0.5.0"
+  }
+}
